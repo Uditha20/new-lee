@@ -1,38 +1,37 @@
-import { useRef } from 'react';
-import { capabilities } from '../data/site.js';
-import { useScrollFrame, stickyProgress, clamp, isDesktop, prefersReducedMotion } from '../lib/motion.js';
+import { CAPABILITIES } from "../data/content.js";
+import TiltCard from "./TiltCard.jsx";
+import { Icon } from "./Icons.jsx";
+import "./Capabilities.css";
 
 export default function Capabilities() {
-  const sectionRef = useRef(null);
-  const cardRefs = useRef([]);
-
-  // Desktop: cards slide up one after another into a cascading row. Mobile: sticky stack.
-  useScrollFrame(() => {
-    const animate = isDesktop() && !prefersReducedMotion();
-    const cp = animate ? stickyProgress(sectionRef.current) : 0;
-    cardRefs.current.forEach((card, i) => {
-      if (!card) return;
-      if (!animate) { card.style.transform = ''; return; }
-      const local = clamp((cp - i * 0.22) / 0.4);
-      const ease = 1 - Math.pow(1 - local, 3);
-      card.style.transform = `translateY(${i * 7 + (1 - ease) * 110}vh)`;
-    });
-  });
-
   return (
-    <section className="caps" id="capabilities" ref={sectionRef}>
-      <div className="caps-sticky">
-        <div className="wrap caps-head">
-          <h2 className="t-mega">Capabilities.</h2>
-          <p className="t-m">Creative-led, AI-accelerated.</p>
-        </div>
-        <div className="cards">
-          {capabilities.map((c, i) => (
-            <article key={c.title} className={`card c${i + 1}`} style={{ '--i': i }} ref={el => (cardRefs.current[i] = el)}>
-              <h3>{c.title}</h3>
-              <div className="img"><img className="ph" src={c.image} alt={c.alt} /></div>
-              <ul>{c.items.map(item => <li key={item}>{item}</li>)}</ul>
-            </article>
+    <section id="capabilities" className="sec sec--deep caps">
+      <div className="glow glow--sand glow--tr" />
+      <div className="floor" aria-hidden="true" />
+      <div className="wrap">
+        <header className="head">
+          <div data-reveal>
+            <span className="eyebrow"><i />How we work</span>
+            <h2 className="title title--xl">{CAPABILITIES.title}</h2>
+          </div>
+          <p className="lede caps-lede" data-reveal data-reveal-delay="0.1">{CAPABILITIES.lede}</p>
+        </header>
+
+        <div className="caps-grid">
+          {CAPABILITIES.items.map((c, i) => (
+            <TiltCard key={c.name} className="cap glass" tone={c.tone} max={8}
+                      data-reveal data-reveal-delay={i * 0.1}>
+              <div className="cap-top z3">
+                <span className="cap-num">0{i + 1}</span>
+                <h3>{c.name}</h3>
+              </div>
+              <div className="cap-img z2">
+                <img src={c.image.src} alt={c.image.alt} loading="lazy" />
+              </div>
+              <ul className="check-list z3">
+                {c.points.map((p) => <li key={p}><Icon.check />{p}</li>)}
+              </ul>
+            </TiltCard>
           ))}
         </div>
       </div>

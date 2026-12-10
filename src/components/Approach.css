@@ -1,0 +1,90 @@
+.approach-title { max-width: 900px; }
+.approach-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  margin: clamp(48px, 6vw, 80px) 0;
+}
+.approach-text {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.approach-text strong { color: var(--sand); }
+.approach-text .w { color: rgba(255, 255, 255, 0.3); transition: color 0.35s; }
+.approach-text .w.on { color: var(--text); }
+
+.approach-photo {
+  aspect-ratio: 4 / 5;
+  padding: 0;
+}
+.approach-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.approach-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+}
+.approach-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--forest); }
+
+.showreel {
+  display: block;
+  aspect-ratio: 16 / 7.5;
+  padding: 0;
+  text-decoration: none;
+}
+.showreel img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.showreel::selection { background: none; }
+.showreel-play {
+  position: absolute;
+  left: 50%; top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: -28px 0 0 -100px;
+  width: 200px; height: 56px;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--sand);
+  box-shadow: 0 0 0 10px rgba(210, 196, 158, 0.2), 0 20px 50px -10px rgba(0, 0, 0, 0.6);
+}
+.showreel-play svg { width: 18px; height: 18px; }
+.showreel-cap {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 60px 26px 22px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-weight: 600;
+  background: linear-gradient(transparent, rgba(14, 26, 21, 0.85));
+}
+
+@media (max-width: 860px) {
+  .approach-grid { grid-template-columns: 1fr; }
+  .approach-photo { aspect-ratio: 4 / 3; }
+  .showreel { aspect-ratio: 4 / 3; }
+}

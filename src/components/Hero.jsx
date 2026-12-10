@@ -1,63 +1,82 @@
-import { useEffect, useRef, useState } from 'react';
-import { contact, vsl } from '../data/site.js';
-import { prefersReducedMotion } from '../lib/motion.js';
+import { useRef, useState } from "react";
+import { HERO } from "../data/content.js";
+import TiltCard from "./TiltCard.jsx";
+import { Icon } from "./Icons.jsx";
+import "./Hero.css";
 
 export default function Hero() {
   const videoRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
+  const [withSound, setWithSound] = useState(false);
 
-  useEffect(() => {
-    if (prefersReducedMotion()) videoRef.current?.pause();
-  }, []);
-
-  // Muted preview loops; clicking restarts it from the top with sound and controls.
-  const play = () => {
+  const playWithSound = () => {
     const v = videoRef.current;
-    setPlaying(true);
-    v.loop = false;
+    if (!v) return;
     v.muted = false;
-    v.controls = true;
     v.currentTime = 0;
+    v.controls = true;
     v.play();
+    setWithSound(true);
   };
 
   return (
-    <section className="hero" id="hero" data-dark>
-      <div className="wrap">
+    <section id="hero" className="hero sec sec--black">
+      <div className="glow glow--sage glow--tl" />
+      <div className="glow glow--sand glow--br" />
+      <div className="floor" aria-hidden="true" />
+
+      <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1>Hello<i>.</i></h1>
-          <p className="greet">If you can imagine it, we can make it.</p>
-          <p className="hero-tag">A London creative agency making social content, short-form video, AI content and websites that turn followers into customers.</p>
-          <div className="hero-ctas">
-            <a href={contact.whatsapp} target="_blank" rel="noopener" className="btn sand">Book a free call <span className="ar">→</span></a>
-            <a href="#packages" className="btn ghost">See packages</a>
+          <span className="eyebrow" data-reveal><i />London creative agency</span>
+          <h1 className="hero-title" data-reveal data-reveal-delay="0.05">
+            {HERO.title}<span className="dot">.</span>
+          </h1>
+          <p className="hero-greet" data-reveal data-reveal-delay="0.1">
+            {HERO.greet[0]}<br /><span className="grad">{HERO.greet[1]}</span>
+          </p>
+          <p className="hero-tag" data-reveal data-reveal-delay="0.15">{HERO.tag}</p>
+          <div className="hero-ctas" data-reveal data-reveal-delay="0.2">
+            <a className="btn btn--sand" href={HERO.primary.href} target="_blank" rel="noreferrer">
+              {HERO.primary.label} <span className="ar">→</span>
+            </a>
+            <a className="btn btn--ghost" href={HERO.secondary.href}>{HERO.secondary.label}</a>
           </div>
-          <p className="hero-note">Free strategy call · Reply within 24 hours on WhatsApp</p>
+          <p className="hero-note" data-reveal data-reveal-delay="0.25"><Icon.chat /> {HERO.note}</p>
         </div>
 
-        <div>
-          <div className="vsl-label">
-            <span className="live"><i /> Watch first</span>
-            <span>Why brands grow with LeeHarvey</span>
+        <div className="hero-media" data-reveal data-reveal-delay="0.15">
+          <div className="hero-media-label">
+            <span className="live"><i />{HERO.video.label}</span>
+            <span>{HERO.video.caption}</span>
           </div>
-          <div className={`vsl${playing ? ' playing' : ''}`}>
-            <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster={vsl.poster}>
-              <source src={vsl.srcDesktop} type="video/mp4" media="(min-width: 861px)" />
-              <source src={vsl.srcMobile} type="video/mp4" />
-            </video>
-            <button className="vsl-cover" onClick={play} aria-label="Play video with sound">
-              <span className="ring">
-                <svg width="30" height="34" viewBox="0 0 30 34" fill="#1c3029"><path d="M30 17 0 34V0z" /></svg>
-              </span>
-              <b>Watch the video</b>
-              <small>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg>
-                Tap for sound
-              </small>
-            </button>
+
+          <TiltCard className="hero-frame glass" tone="sand" max={6}>
+            <video
+              ref={videoRef}
+              src={HERO.video.src}
+              poster={HERO.video.poster}
+              autoPlay muted loop playsInline preload="metadata"
+            />
+            {!withSound && (
+              <>
+                <button className="hero-play z4" onClick={playWithSound} aria-label="Watch the video with sound">
+                  <span className="hero-play-btn"><Icon.play /></span>
+                  <span className="hero-play-text">Watch the video</span>
+                </button>
+                <span className="hero-sound z2"><Icon.sound /> Tap for sound</span>
+              </>
+            )}
+          </TiltCard>
+
+          <div className="hero-chip hero-chip--a glass" aria-hidden="true">
+            <b>Free</b> strategy call
+          </div>
+          <div className="hero-chip hero-chip--b glass" aria-hidden="true">
+            <span className="pulse-dot" /> Reply within 24h
           </div>
         </div>
       </div>
+
+      <a className="hero-scroll" href="#approach" aria-label="Scroll to next section"><span /></a>
     </section>
   );
 }

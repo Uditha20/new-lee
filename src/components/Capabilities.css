@@ -1,0 +1,29 @@
+.caps-lede { font-size: 20px; font-weight: 600; color: var(--text); }
+.caps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+/* stepped layout, a nod to the original staggered cards */
+.caps-grid > :nth-child(2) { margin-top: 48px; }
+.caps-grid > :nth-child(3) { margin-top: 96px; }
+
+.cap { display: grid; gap: 20px; padding: 22px; }
+.cap-top { display: flex; align-items: baseline; justify-content: space-between; }
+.cap-top h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.cap-num { order: 2; font-size: 14px; font-weight: 600; color: var(--tone); }
+.cap-img {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-s);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+}
+.cap-img img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ease); }
+.cap:hover .cap-img img { scale: 1.06; }
+.cap .check-list { padding: 4px 4px 6px; }
+
+@media (max-width: 900px) {
+  .caps-grid { grid-template-columns: 1fr; }
+  .caps-grid > :nth-child(n) { margin-top: 0; }
+}

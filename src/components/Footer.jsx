@@ -1,47 +1,56 @@
-import { contact, social, logoImage } from '../data/site.js';
+import { useState } from "react";
+import { FOOTER, LINKS } from "../data/content.js";
+import { Icon } from "./Icons.jsx";
+import "./Footer.css";
 
-const siteLinks = [
-  ['Work.', '#work'], ['Services.', '#solutions'], ['Approach.', '#capabilities'], ['Pricing.', '#packages'], ['Academy.', '#academy'],
-];
-const externalLinks = [
-  ['YouTube.', social.youtube], ['TikTok.', social.tiktok], ['Facebook.', social.facebook],
-  ['Behance.', social.behance], ['WhatsApp.', contact.whatsapp],
-];
+const ext = (href) => href.startsWith("http");
 
+/* NOTE for developers: the newsletter form only shows a thank-you state.
+   Connect handleSubscribe to your mailing list (Mailchimp, Brevo, etc.). */
 export default function Footer() {
-  // TODO(developer): connect the newsletter form to your mailing list (e.g. Mailchimp, Brevo).
-  const subscribe = e => e.preventDefault();
+  const [email, setEmail] = useState("");
+  const [done, setDone] = useState(false);
+  const handleSubscribe = (e) => { e.preventDefault(); setDone(true); };
 
   return (
-    <footer data-dark>
+    <footer className="footer sec--black">
+      <div className="glow glow--sage glow--tl" />
+      <div className="floor" aria-hidden="true" />
       <div className="wrap">
-        <div className="bye">Cheers<i>.</i></div>
-        <div className="f-grid">
-          <ul className="f-big">
-            {siteLinks.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}
+        <h2 className="footer-title" data-reveal>{FOOTER.title}<span className="dot">.</span></h2>
+
+        <div className="footer-grid">
+          <ul className="footer-nav">
+            {FOOTER.nav.map((n) => <li key={n.href}><a href={n.href}>{n.label}.</a></li>)}
           </ul>
-          <ul className="f-small">
-            <li><a href="#contact">Contact us.</a></li>
-            {externalLinks.map(([label, href]) => (
-              <li key={label}><a href={href} target="_blank" rel="noopener">{label}</a></li>
+          <ul className="footer-social">
+            {FOOTER.social.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} {...(ext(s.href) ? { target: "_blank", rel: "noreferrer" } : {})}>{s.label}</a>
+              </li>
             ))}
           </ul>
-          <div className="f-news">
-            <h3 className="t-m">Get LeeHarvey in your inbox.</h3>
-            <form onSubmit={subscribe}>
-              <input type="email" placeholder="Email address" aria-label="Email address" />
-              <button aria-label="Subscribe">→</button>
+          <div className="footer-news">
+            <h3>{FOOTER.newsletter.title}</h3>
+            <form className="news-form" onSubmit={handleSubscribe}>
+              <label className="sr-only" htmlFor="news-email">Email address</label>
+              <input id="news-email" type="email" required placeholder="Email address"
+                     value={email} onChange={(e) => setEmail(e.target.value)} disabled={done} />
+              <button type="submit" aria-label="Subscribe" disabled={done}><Icon.arrow /></button>
             </form>
-            <small>We respect your inbox. Trends, tips and new work, once a month.</small>
-            <p className="addr">
-              {contact.address[0]}<br />{contact.address[1]}<br />{contact.email} · {contact.phone}
-            </p>
+            <p className="footer-muted">{done ? "You're in — see you next month." : FOOTER.newsletter.note}</p>
+            <address className="footer-muted">
+              {FOOTER.addressLines.map((l) => <span key={l}>{l}<br /></span>)}
+              <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a> · <a href={LINKS.whatsapp} target="_blank" rel="noreferrer">{LINKS.phoneDisplay}</a>
+            </address>
           </div>
         </div>
-        <div className="f-bottom">
-          <img src={logoImage} alt="LeeHarvey Creative Agency" />
-          <span>Copyright © {new Date().getFullYear()} LeeHarvey Creative Agency. All rights reserved.</span>
-          <span>Privacy. Legal notices.</span>
+
+        <div className="footer-bottom">
+          <a className="footer-logo" href="#hero">LeeHarvey<span className="dot">.</span></a>
+          <span>{FOOTER.copyright}</span>
+          {/* TODO(dev): point these to the real policy pages */}
+          <span><a href="#privacy">Privacy.</a> <a href="#legal">Legal notices.</a></span>
         </div>
       </div>
     </footer>

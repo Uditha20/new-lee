@@ -1,0 +1,80 @@
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  perspective: 1400px;
+}
+.svc {
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: 28px;
+  text-decoration: none;
+}
+.svc-num {
+  position: absolute;
+  top: 14px; right: 22px;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(203, 222, 211, 0.2);
+  transition: -webkit-text-stroke-color 0.4s;
+  pointer-events: none;
+}
+.svc:hover .svc-num { -webkit-text-stroke-color: color-mix(in srgb, var(--tone) 55%, transparent); }
+.svc-icon {
+  display: grid;
+  place-items: center;
+  width: 58px; height: 58px;
+  border-radius: 16px;
+  color: var(--ink);
+  background: linear-gradient(145deg, #fff -40%, var(--tone) 70%);
+  box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--tone) 70%, transparent), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  transition: transform 0.5s var(--ease);
+}
+.svc:hover .svc-icon { transform: translateZ(90px) rotate(-6deg); }
+.svc-icon svg { width: 26px; height: 26px; }
+.svc h3 { margin: 0 0 10px; padding-top: 44px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.svc p { margin: 0; font-size: 15.5px; color: var(--text-2); }
+.svc .tag-list { margin: 16px 0 24px; }
+.svc-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tone);
+}
+.svc-go b {
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-weight: 400;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.35s, color 0.35s, transform 0.35s;
+}
+.svc:hover .svc-go b { background: var(--tone); color: var(--ink); transform: translateX(4px) rotate(-45deg); }
+
+.svc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(28px, 3vw, 40px);
+  padding: 22px 26px;
+  border-radius: 20px;
+  border: 1px dashed rgba(203, 222, 211, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+}
+.svc-cta p { margin: 0; font-size: 17px; color: rgba(255, 255, 255, 0.8); }
+.svc-cta strong { color: #fff; font-weight: 600; }
+
+@media (max-width: 1000px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .svc-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,53 @@
+/* ==========================================================
+   LeeHarvey design tokens
+   Brand palette is unchanged from the live site — the redesign
+   moves the base to dark "ink" and uses mint / sand / sage as light.
+   ========================================================== */
+:root {
+  /* Brand palette (same hex values as current site) */
+  --mint: #cbded3;
+  --sage: #8ba49a;
+  --sand: #d2c49e;
+  --forest: #3b6255;
+  --stone: #e2dfda;
+  --ink: #1c3029;
+  --ink-2: #335548;
+
+  /* Dark surfaces */
+  --ink-950: #0e1a15;
+  --ink-900: #15251f;
+  --ink-800: #1c3029;
+  --whatsapp: #25d366;
+
+  /* Text on dark */
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.68);
+  --text-3: rgba(255, 255, 255, 0.46);
+
+  /* Lines & glass */
+  --line: rgba(203, 222, 211, 0.14);
+  --line-2: rgba(255, 255, 255, 0.08);
+  --glass-bg:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 55%),
+    rgba(28, 48, 41, 0.55);
+  --glass-blur: blur(12px);
+
+  /* Type */
+  --font: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fs-mega: clamp(56px, 9vw, 132px);
+  --fs-xl: clamp(40px, 5.4vw, 76px);
+  --fs-l: clamp(34px, 4.4vw, 60px);
+  --fs-m: clamp(20px, 1.6vw, 24px);
+  --fs-body: 16px;
+
+  /* Layout */
+  --wrap: 1240px;
+  --gutter: clamp(16px, 2.6vw, 40px);
+  --gap: clamp(14px, 1.5vw, 24px);
+  --sec-y: clamp(88px, 11vw, 150px);
+  --radius: 24px;
+  --radius-s: 16px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

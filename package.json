@@ -1,23 +1,20 @@
 {
-  "name": "leeharvey-website",
+  "name": "leeharvey-ui",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "LeeHarvey Creative Agency website (React + Vite)",
+  "description": "LeeHarvey Creative Agency — redesigned website UI (dark, 3D glass cards)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.4.1",
-    "vite": "^6.3.5"
-  },
-  "overrides": {
-    "rollup": "npm:@rollup/wasm-node@^4.40.0"
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.4.4"
   }
 }

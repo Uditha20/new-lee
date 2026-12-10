@@ -1,0 +1,107 @@
+.fab {
+  position: fixed;
+  left: 20px; right: 20px; bottom: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 20px;
+  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease);
+}
+.fab.is-visible { opacity: 1; translate: 0 0; }
+.fab.is-visible > * { pointer-events: auto; }
+
+.fab-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 8px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(21, 37, 31, 0.78);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  transition: transform 0.3s var(--ease), border-color 0.3s;
+}
+.fab-wa:hover { transform: translateY(-2px); border-color: var(--whatsapp); }
+.fab-wa-dot {
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--whatsapp);
+  box-shadow: 0 0 0 5px rgba(37, 211, 102, 0.18);
+}
+.fab-wa-dot svg { width: 20px; height: 20px; }
+
+.fab-reel {
+  position: relative;
+  width: 230px;
+  transition: opacity 0.4s var(--ease), translate 0.4s var(--ease);
+}
+.fab .fab-reel.is-away { opacity: 0; translate: 0 16px; pointer-events: none; }
+.fab-reel a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+}
+.fab-reel img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.08;
+  transition: opacity 0.9s, scale 3.2s linear;
+}
+.fab-reel img.on { opacity: 1; scale: 1; }
+.fab-reel-play {
+  position: absolute;
+  left: 50%; top: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(14, 26, 21, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+}
+.fab-reel-play svg { width: 14px; height: 14px; }
+.fab-reel-x {
+  position: absolute;
+  top: -10px; right: -10px;
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--ink-900);
+  cursor: pointer;
+}
+.fab-reel-x svg { width: 14px; height: 14px; }
+
+@media (max-width: 700px) {
+  .fab-reel { display: none; }
+  /* phone: a compact round button in the thumb zone, covering as little as possible */
+  .fab { left: auto; right: 16px; bottom: 16px; }
+  .fab-wa { padding: 6px; gap: 0; }
+  .fab-wa-text { display: none; }
+  .fab-wa-dot { width: 48px; height: 48px; }
+  .fab-wa-dot svg { width: 22px; height: 22px; }
+}
